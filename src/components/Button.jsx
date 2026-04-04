@@ -16,7 +16,7 @@ export const Button = ({ children, variant = 'primary', className = '', ...props
   };
 
   return (
-    <button className={`${baseClasses} ${variants[variant]} ${sizes.md} ${className}`} {...props}>
+    <button className={`${baseClasses} ${variants[variant]} ${sizes.md} ${className} cursor-pointer`} {...props}>
       {children}
     </button>
   );

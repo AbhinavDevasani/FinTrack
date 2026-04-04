@@ -58,7 +58,7 @@ export const initialTransactions = [
   {
     id: "trans-8",
     date: "2024-03-22",
-    amount: 150,
+    amount: 450,
     category: "Subscriptions",
     description: "Streaming Services",
     type: "expense",

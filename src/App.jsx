@@ -5,7 +5,6 @@ import { Layout } from './components/Layout';
 import { Dashboard } from './pages/Dashboard';
 import { Transactions } from './pages/Transactions';
 import { Insights } from './pages/Insights';
-
 function MainApp() {
   return (
     <BrowserRouter>
@@ -20,6 +19,7 @@ function MainApp() {
           </Routes>
         </div>
       </Layout>
+      
     </BrowserRouter>
   );
 }

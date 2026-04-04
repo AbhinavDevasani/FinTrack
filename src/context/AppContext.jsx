@@ -4,7 +4,6 @@ import { initialTransactions } from '../data/mockData';
 const AppContext = createContext();
 
 export const AppProvider = ({ children }) => {
-  // Load from local storage or use defaults
   const [transactions, setTransactions] = useState(() => {
     const saved = localStorage.getItem('finance_transactions');
     if (saved) return JSON.parse(saved);
@@ -19,7 +18,6 @@ export const AppProvider = ({ children }) => {
     return localStorage.getItem('finance_theme') || 'light';
   });
 
-  // Save to local storage when state changes
   useEffect(() => {
     localStorage.setItem('finance_transactions', JSON.stringify(transactions));
   }, [transactions]);
