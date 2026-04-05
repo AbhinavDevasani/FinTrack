@@ -16,7 +16,7 @@ export const Layout = ({ children }) => {
   const getIsActive = (id) => location.pathname.includes(id);
   //This is for the sidebar
   const Sidebar = () => (
-    <aside className="hidden md:flex flex-col w-64 border-r border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 h-screen fixed top-0 left-0">
+    <aside className="hidden md:flex flex-col w-64 border-r border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 h-screen fixed left-0 top-0">
       <div className="p-6 flex gap-2 items-center">
         <TrendingUp size={28} className=" dark:bg-violet-600 bg-orange-600 rounded-full text-white p-1" />
         <h1 className="text-2xl font-bold text-orange-600 dark:text-violet-600">FinTrack</h1>
@@ -105,22 +105,23 @@ export const Layout = ({ children }) => {
   );
 
   return (
-    <div className="min-h-screen flex bg-slate-50 dark:bg-slate-900">
-  
-  <Sidebar />
-  <MobileLayout />
+    <div>
+    <div className="flex h-screen overflow-hidden bg-slate-50 dark:bg-slate-900">
+      <Sidebar />
+      <MobileLayout />
 
-  <div className="flex-1 flex flex-col md:ml-64">
-    
-    <main className="flex-1 pt-16 md:pt-0 pb-16 md:pb-0">
-      <div className="max-w-7xl mx-auto p-4 md:p-8">
-        {children}
+     <div className="md:ml-64 flex flex-col w-full h-screen">
+        <main className="flex-1 overflow-y-auto pt-16 md:pt-0 pb-16 md:pb-0">
+          <div className="max-w-7xl mx-auto p-4 md:p-8">
+            {children}
+          </div>
+        </main>
+        
+        
       </div>
-    </main>
-
+      
+    </div>
     <Footer />
-
-  </div>
-</div>
+    </div>
   );
 };
